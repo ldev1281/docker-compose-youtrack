@@ -15,7 +15,7 @@ REQUIRED_TOOLS="docker limbo-backup.bash"
 REQUIRED_NETS="proxy-client-youtrack"
 BACKUP_TASKS="10-youtrack.conf.bash"
 
-CURRENT_YOUTRACK_VERSION="2025.2.100871"
+CURRENT_YOUTRACK_VERSION="2025.3.121962"
 
 check_requirements() {
     missed_tools=()
@@ -133,6 +133,7 @@ setup_containers() {
 
     echo "# Managed by init.bash" > "${VOL_DIR}/youtrack-app/opt/youtrack/conf/youtrack.jvmoptions"
     echo "-Xmx${YOUTRACK_JAVA_XMX}" >> "${VOL_DIR}/youtrack-app/opt/youtrack/conf/youtrack.jvmoptions"
+    echo "-Ddisable.configuration.wizard.on.upgrade=true" >> "${VOL_DIR}/youtrack-app/opt/youtrack/conf/youtrack.jvmoptions"
     chown 13001:13001 "${VOL_DIR}/youtrack-app/opt/youtrack/conf/youtrack.jvmoptions"
 
     echo "Starting containers..."
